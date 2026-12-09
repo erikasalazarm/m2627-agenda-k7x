@@ -45,14 +45,14 @@ a.go{display:block;text-decoration:none;text-align:center}
 .ev{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #e3ecf4}.ev:last-child{border:0}.ev .tm{width:84px;flex:none;color:var(--mid);font-weight:600;font-size:14px}
 .red{background:#FDECEA;border:1.5px solid #E5736B;color:#8A1C14}.red small{color:#B3261E}.red .tag{background:#F6C9C5;color:#8A1C14}
 .wk{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
-.wg{display:grid;grid-template-columns:50px repeat(5,minmax(84px,1fr));gap:4px;min-width:500px}
+.wg{display:grid;grid-template-columns:50px repeat(7,minmax(74px,1fr));gap:4px;min-width:580px}
 .wg .hd{background:var(--navy);color:#fff;font-weight:700;font-size:12px;text-align:center;padding:8px 2px;border-radius:9px}
 .wg .hd.td{background:var(--mid);box-shadow:0 0 0 2px var(--sky)}
 .wg .tm{font-size:10.5px;color:#5c6b82;line-height:1.2;padding:4px 1px;font-weight:600}
 .wg .c{border-radius:9px;padding:6px 6px;font-size:12px;font-weight:700;line-height:1.2;min-height:44px;display:flex;flex-direction:column;justify-content:center}
 .wg .c small{display:block;font-weight:500;opacity:.8;font-size:10.5px;margin-top:2px}
 .wg .x{background:#EEF2F7;color:#9aa6b8;font-weight:500}
-.wg .ent,.lg .ent{background:#FFE3C2;color:#8A3E00}
+.wg .ent,.lg .ent{background:#FFE3C2;color:#8A3E00}.wg .mv,.lg .mv{background:#019DF4;color:#fff}.wg .pt,.lg .pt{background:#DDF3E4;color:#1B6B3A}
 .wg .fr,.lg .fr{background:#FFD6E0;color:#8A1F45}
 .wg .tt,.lg .tt{background:#E4E9F2;color:#34425C}
 .lg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.lg span{font-size:11px;font-weight:700;border-radius:8px;padding:3px 8px}
@@ -209,11 +209,11 @@ if(hw.length)c+='<h2>Deberes y exámenes</h2>'+hw.map(x=>`<label class="chk ${x.
 $('#check').innerHTML=c;
 const nt=NOL[k]?`<div class="ban">🏖 Hoy no hay cole: ${esc(NOL[k])}</div>`:EVT[k]?`<div class="ban">📌 ${esc(EVT[k])}</div>`:'';
 $('#ban').innerHTML=nt;
-const tdw=wdOf(d);let t='<div class="wk"><div class="wg"><div></div>'+DN.slice(0,5).map((x,j)=>`<div class="hd ${j==tdw?'td':''}">${x.slice(0,3)}</div>`).join('');
-for(let i=0;i<6;i++){t+=`<div class="tm">${i+1}ª<br>${P[i][0]}</div>`;for(let j=0;j<5;j++){const c=CL[j][i];t+=c?`<div class="c" style="${sc(c[0])}">${esc(c[0])}${c[2]?'<small>apoyo</small>':''}</div>`:'<div class="c x">ruta</div>'}}
-t+='<div class="tm">Tarde<br>14:45</div>';for(let j=0;j<5;j++){t+=TARDE[j]?`<div class="c tt">${TARDE[j].map(c=>esc(c[2])).join('<small>+</small>')}<small>hasta 16:40</small></div>`:'<div class="c x">–</div>'}
-t+='<div class="tm">Entreno<br>16:30</div>';for(let j=0;j<5;j++){t+=j==1?'<div class="c x">Mercadona + colada</div>':j==3?'<div class="c ent">Fran 18:15–19:15<small>Valverde</small></div>':j==4?'<div class="c fr">16:30–18:00<small>Exteriores R. Maeztu (desde 11/12)</small></div>':'<div class="c ent">16:30–18:00<small>La Nevera</small></div>'}
-t+='</div></div><div class="lg"><span class="ent">Entreno</span><span class="fr">Entreno exteriores</span><span class="tt">Clases de tarde</span></div><p style="font-size:13px;color:#5c6b82">Domingo: Fran 11:15–12:45 en Magariños (pista por confirmar). Partidos: sábado o domingo según calendario. Basura: dom, mar y jue. Ducha cada noche.</p>';
+const tdw=wdOf(d);let t='<div class="wk"><div class="wg"><div></div>'+DN.slice(0,7).map((x,j)=>`<div class="hd ${j==tdw?'td':''}">${x.slice(0,3)}</div>`).join('');
+for(let i=0;i<6;i++){t+=`<div class="tm">${i+1}ª<br>${P[i][0]}</div>`;for(let j=0;j<7;j++){const c=j<5?CL[j][i]:0;t+=c?`<div class="c" style="${sc(c[0])}">${esc(c[0])}${c[2]?'<small>apoyo</small>':''}</div>`:j>4?'<div class="c x">'+(i==0?'Fin de semana':'')+'</div>':'<div class="c x">ruta</div>'}}
+t+='<div class="tm">Tarde<br>14:45</div>';for(let j=0;j<7;j++){t+=TARDE[j]?`<div class="c tt">${TARDE[j].map(c=>esc(c[2])).join('<small>+</small>')}<small>hasta 16:40</small></div>`:'<div class="c x">–</div>'}
+t+='<div class="tm">Entreno<br>16:30</div>';for(let j=0;j<7;j++){t+=j==1?'<div class="c x">Mercadona + colada</div>':j==3?'<div class="c ent">Fran 18:15–19:15<small>Valverde</small></div>':j==4?'<div class="c mv">16:30–18:00<small>Exteriores R. Maeztu (desde 11/12)</small></div>':j==5?'<div class="c pt">Partido<small>según calendario</small></div>':j==6?'<div class="c mv">Fran 11:15–12:45<small>Magariños (pista por confirmar)</small></div>':'<div class="c mv">16:30–18:00<small>La Nevera</small></div>'}
+t+='</div></div><div class="lg"><span class="mv">Entreno Movistar</span><span class="ent">Fran (jueves)</span><span class="pt">Partido</span><span class="tt">Clases de tarde</span></div><p style="font-size:13px;color:#5c6b82">Domingo: Fran 11:15–12:45 en Magariños (pista por confirmar). Partidos: sábado o domingo según calendario. Basura: dom, mar y jue. Ducha cada noche.</p>';
 $('#week').innerHTML=t;
 $('#rutas').innerHTML='<h2>Rutas</h2>'+Object.values(RT).map(r=>`<a class="btn dark card go" target="_blank" rel="noopener" href="${r[1]}">🗺 ${r[0]}</a>`).join('')+'<div class="card"><b>Al entreno:</b> micampus → C/ La Estrada 10 A (Cercanías Ramón y Cajal, sin pasar por el hospital) → escaleras del paso inferior → andén dirección Alcalá de Henares (C-7) o Guadalajara (C-8) → Nuevos Ministerios (≈9 min).<br><b>De Nuevos Ministerios a Magariños (Serrano 129):</b><br>• <b>A pie:</b> cambia de andén → salida calle Serrano → Serrano 129.<br>• <b>En metro:</b> línea 6 (andén 2, sentido Avenida de América) → 1 parada hasta <b>República Argentina</b>, que queda más cerca → sal y sigue hasta Serrano 129.<br><small>Metro L6: de domingo a jueves cierra a las 23:00 y algunos fines de semana hay cortes; mira Metro de Madrid.</small><br><b>Vuelta:</b> al revés, andén dirección Príncipe Pío (C-7) o Villalba / Cercedilla (C-8).</div><a class="btn line card go" target="_blank" rel="noopener" href="https://tiempo-real.renfe.com">🚆 Dónde está mi tren (Renfe en directo)</a>';
 const wn=wdOf(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1));
