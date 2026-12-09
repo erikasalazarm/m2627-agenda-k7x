@@ -66,8 +66,8 @@ a.go{display:block;text-decoration:none;text-align:center}
 <section id="s-cal"><div id="cal"></div></section>
 <section id="s-rut"><div id="rutas"></div></section>
 <section id="s-moc"><div id="mochila"></div></section>
-<section id="s-tar"><h2>Añadir deber o examen</h2><div class="card"><select id="hT"><option value="deber">Deber</option><option value="examen">Examen</option></select><input id="hS" type="text" placeholder="Asignatura"><input id="hX" type="text" placeholder="Qué hay que hacer / estudiar"><input id="hD" type="date"><button class="btn dark" id="hA" style="width:100%">Añadir al checklist</button><small style="display:block;color:#5c6b82;margin-top:8px">Los exámenes se añaden también al calendario y salen en el checklist diario durante los 4 días anteriores.</small></div><div id="hwl"></div>
-<h2>Pendientes</h2><div class="card"><input id="tX" type="text" placeholder="Qué hay pendiente (ej. Buscar bono Renfe)"><input id="tD" type="date"><button class="btn dark" id="tA" style="width:100%">Añadir pendiente</button><small style="display:block;color:#5c6b82;margin-top:8px">Sale en el checklist desde ese día y, si no se hace, se arrastra en rojo hasta que se marque.</small></div><div id="tdl"></div>
+<section id="s-tar"><h2>Añadir deber o examen</h2><div class="card"><select id="hT"><option value="deber">Deber</option><option value="examen">Examen</option></select><input id="hS" type="text" placeholder="Asignatura"><input id="hX" type="text" placeholder="Qué hay que hacer / estudiar"><input id="hD" type="date"><button class="btn dark" id="hA" style="width:100%">Añadir al checklist</button><small id="hM" style="display:block;color:#B3261E;margin-top:6px"></small><small style="display:block;color:#5c6b82;margin-top:8px">Los exámenes se añaden también al calendario y salen en el checklist diario durante los 4 días anteriores.</small></div><div id="hwl"></div>
+<h2>Pendientes</h2><div class="card"><input id="tX" type="text" placeholder="Qué hay pendiente (ej. Buscar bono Renfe)"><input id="tD" type="date"><button class="btn dark" id="tA" style="width:100%">Añadir pendiente</button><small id="hM2" style="display:block;color:#B3261E;margin-top:6px"></small><small style="display:block;color:#5c6b82;margin-top:8px">Sale en el checklist desde ese día y, si no se hace, se arrastra en rojo hasta que se marque.</small></div><div id="tdl"></div>
 <h2>Notas</h2><div class="card"><select id="nT"><option value="profe">Para un profesor/a</option><option value="entrenador">Para el entrenador</option><option value="mama">Para mamá</option><option value="otros">Para otros</option></select><input id="nW" type="text" placeholder="¿Para quién?" style="display:none"><textarea id="nX" rows="2" placeholder="Escribe la nota"></textarea><button class="btn dark" id="nA" style="width:100%">Guardar nota</button></div><div id="nl"></div></section>
 </main>
 <nav class="tab"><button class="on" data-s="hoy"><b>📍</b>Hoy</button><button data-s="sem"><b>🗓</b>Semana</button><button data-s="cal"><b>📅</b>Calendario</button><button data-s="rut"><b>🚆</b>Rutas</button><button data-s="moc"><b>🎒</b>Mochila</button><button data-s="tar"><b>📝</b>Tareas</button></nav>
@@ -169,14 +169,14 @@ function carried(today){const out=[];const t=new Date(today);t.setHours(12);
 for(const id in CARRY){let unresolved=false;for(let i=1;i<=21;i++){const d=new Date(t);d.setDate(d.getDate()-i);const k=key(d);if(k<S.start)break;if(isDone(k,id))break;if(sched(d,id)){unresolved=true;break}}if(unresolved)out.push(id)}return out}
 function items(d){const w=wdOf(d),I=[];const n=new Date(d);n.setDate(n.getDate()+1);const wn=wdOf(n);
 I.push({id:'leer',t:'Leer'});
-if(w<5&&!NOL[key(d)])I.push({id:'estudiar',t:'Repasar y estudiar',s:'19:30–20:30'});
+if(w<5&&!NOL[key(d)])I.push({id:'estudiar',t:'Repasar y estudiar',s:w==3?'19:45–20:30':'19:30–20:30'});
 if(w==1){I.push({id:'mercadona',t:'Mercadona'},{id:'colada',t:'Colada (recoger a las 19:00)'})}
 if(w==3)I.push({id:'limpieza',t:'Limpieza (17:15)'});
 if(w==4)I.push({id:'tras-sab',t:'Organizar traslado al partido del sábado'});
 if(w==5)I.push({id:'tras-dom',t:'Organizar traslado al partido del domingo'});
 if([1,3,6].includes(w))I.push({id:'basura',t:'Tirar la basura'});
 I.push({id:'ducha',t:'Ducharse (por la noche)'});
-const X=[],dk=key(d),d0=new Date(dk+'T12:00');S.hw.forEach(x=>{if(x.type=='examen'&&!x.done){const df=Math.round((new Date(x.due+'T12:00')-d0)/864e5);if(df>=1&&df<=4)X.push({id:'ex'+x.id,t:'Estudiar examen '+x.subj+(x.txt?' '+x.txt:'')+' ('+fdm(x.due)+')'})}});
+const X=[],dk=key(d),d0=new Date(dk+'T12:00');S.hw.forEach(x=>{if(x.type=='examen'&&!x.done){const df=Math.round((new Date(x.due+'T12:00')-d0)/864e5);if(df>=1&&df<=4)X.push({id:'ex'+x.id,t:'Estudiar examen '+x.subj.replace(/\.$/,'')+(x.txt&&!/^estudiar\.?$/i.test(x.txt)?' '+x.txt:'')+' ('+fdm(x.due)+')'})}});
 const P2=[];if(wn<5&&!NOL[key(n)]){P2.push({id:'p-moc',t:'Mochila del cole lista',s:CL[wn].map(c=>c[0]).join(', ')});P2.push({id:'p-ropa',t:wn==0||wn==2?'Ropa formal preparada':'Chándal preparado'});
 if(wn==0||wn==2)P2.push({id:'p-bal',t:'Mochila de baloncesto lista',s:'zapatillas, camiseta de entreno, bono cercanías y metro (a mano), powerbank'})}
 P2.push({id:'p-cargar',t:'Móvil y powerbank cargando'});
@@ -204,8 +204,8 @@ if(tds.length)c+='<h2>Pendientes</h2>'+tds.map(x=>`<label class="chk ${x.due<k?'
 c+='<h2>Hoy</h2>'+X.map(i=>row(i)).join('')+I.map(i=>row(i,car.includes(i.id))).join('');
 c+='<h2>Esta noche · preparar mañana</h2>'+P2.map(i=>row(i)).join('');
 const tk=key(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1));
-const hw=S.hw.filter(x=>!x.done&&x.due<=tk).sort((a,b)=>a.due>b.due?1:-1);
-if(hw.length)c+='<h2>Deberes y exámenes</h2>'+hw.map(x=>`<label class="chk"><input type="checkbox" data-hw="${x.id}"><span>${x.type=='examen'?'📕 Examen':'✏️ '} ${esc(x.subj)}: ${esc(x.txt)}<small>${x.due<k?'¡atrasado! ':x.due==k?'para hoy':x.due==tk?'para mañana':''} ${x.due}</small></span></label>`).join('');
+const hw=S.hw.filter(x=>!x.done&&(x.type=='deber'?key(new Date(+x.id))<=k:x.due<=tk)).sort((a,b)=>a.due>b.due?1:-1);
+if(hw.length)c+='<h2>Deberes y exámenes</h2>'+hw.map(x=>`<label class="chk ${x.due<k?'red':''}"><input type="checkbox" data-hw="${x.id}"><span>${x.type=='examen'?'📕 Examen':'✏️ '} ${esc(x.subj)}: ${esc(x.txt)}<small>${x.due<k?'¡atrasado! ':x.due==k?'para hoy':x.due==tk?'para mañana':'para el'} ${fdm(x.due)}</small></span></label>`).join('');
 $('#check').innerHTML=c;
 const nt=NOL[k]?`<div class="ban">🏖 Hoy no hay cole: ${esc(NOL[k])}</div>`:EVT[k]?`<div class="ban">📌 ${esc(EVT[k])}</div>`:'';
 $('#ban').innerHTML=nt;
@@ -249,9 +249,9 @@ if(t.id=='bMeal'){$('#shc').innerHTML=meals(cur);$('#sh').classList.add('on')}
 if(t.id=='bClose'||t.id=='sh')$('#sh').classList.remove('on');
 if(t.id=='schR'){delete S.sch[key(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1))];save();render()}
 if(t.id=='bagR'){for(let i=0;i<4;i++)delete S['bag'+i];save();render()}
-if(t.id=='hA'){const s=$('#hS').value.trim(),x=$('#hX').value.trim(),d=$('#hD').value;if(!s||!d)return;const ty=$('#hT').value;S.hw.push({id:Date.now(),type:ty,subj:s,txt:x,due:d});if(ty=='examen')call('exam',{t:'Examen '+s+(x?': '+x:''),d}).catch(()=>{});['#hS','#hX','#hD'].forEach(i=>$(i).value='');save();render()}
+if(t.id=='hA'){const s=$('#hS').value.trim(),x=$('#hX').value.trim(),d=$('#hD').value;if(!s||!d){$('#hM').textContent='Falta '+(!s&&!d?'la asignatura y la fecha':!s?'la asignatura':'la fecha');return}$('#hM').textContent='';const ty=$('#hT').value;const o={id:Date.now(),type:ty,subj:s,txt:x,due:d};S.hw.push(o);if(ty=='examen')call('exam',{t:'Examen '+s.replace(/\.$/,'')+(x?': '+x:''),d}).then(r=>{if(r&&r.ok){o.cal=1;save()}}).catch(()=>{});['#hS','#hX','#hD'].forEach(i=>$(i).value='');save();render()}
 if(t.id=='nA'){const x=$('#nX').value.trim();if(!x)return;S.notes.unshift({to:$('#nT').value,who:$('#nW').value.trim(),txt:x,date:key(cur)});$('#nX').value='';$('#nW').value='';save();render()}
-if(t.id=='tA'){const x=$('#tX').value.trim();if(!x)return;S.todo.push({id:'t'+Date.now(),txt:x,due:$('#tD').value||key(cur),done:false});$('#tX').value='';$('#tD').value='';save();render()}
+if(t.id=='tA'){const x=$('#tX').value.trim();if(!x){$('#hM2').textContent='Escribe qué hay pendiente';return}$('#hM2').textContent='';S.todo.push({id:'t'+Date.now(),txt:x,due:$('#tD').value||key(cur),done:false});$('#tX').value='';$('#tD').value='';save();render()}
 });
-render();renderCal();loadMatches();setInterval(tick,30000);
+function ensureCal(){S.hw.filter(x=>x.type=='examen'&&!x.done&&!x.cal&&x.due>=key(now())).forEach(x=>{x.cal=1;call('exam',{t:'Examen '+x.subj.replace(/\.$/,'')+(x.txt?': '+x.txt:''),d:x.due}).then(r=>{if(r&&r.ok)save();else x.cal=0}).catch(()=>{x.cal=0})})}render();renderCal();loadMatches();ensureCal();setTimeout(ensureCal,6000);setInterval(tick,30000);
 </script></body></html>
