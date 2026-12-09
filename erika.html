@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Control Martín">
+<meta name="theme-color" content="#0E1116">
+<title>Erika · Martín 26/27</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--navy:#0E1116;--sky:#C9D6E6;--mid:#1E6FE0;--bg:#ECEFF3;--ink:#0E1116;--pink:#E3E7ED;--pinkd:#3A4452}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:20px}header small{display:block;color:var(--sky);font-size:13px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font:600 15px inherit;font-family:inherit;background:var(--sky);color:var(--navy)}
+.btn.dark{background:var(--navy);color:#fff}.btn.line{background:#fff;border:1.5px solid var(--mid);color:var(--mid)}
+main{padding:14px 14px 0}
+section{display:none}section.on{display:block}
+h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mid);margin:18px 2px 8px}
+.card{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.prev{opacity:.55;font-size:14px;padding:8px 14px}
+.now{background:var(--navy);color:#fff;padding:16px}
+.now .t{font-size:22px;font-weight:700}.now .h{color:var(--sky);font-size:14px;margin-top:2px}
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sky)}
+.next{font-style:italic;background:#EAF3FA}
+.row{display:flex;gap:10px;align-items:center}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#fff;border-radius:14px;margin-bottom:6px}
+.chk input{width:24px;height:24px;accent-color:var(--mid);flex:none;margin-top:1px}
+.chk.done span{text-decoration:line-through;opacity:.5}.chk small{display:block;color:var(--mid)}
+.tag{font-size:12px;background:var(--pink);color:var(--pinkd);border-radius:8px;padding:1px 7px;margin-left:6px}
+.tab{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dbe5ef;display:flex;padding-bottom:max(env(safe-area-inset-bottom),16px)}
+.tab button *{pointer-events:none}.tab button{min-height:58px;touch-action:manipulation;flex:1;border:0;background:none;padding:9px 0 8px;font:600 10.5px inherit;font-family:inherit;color:#7d8aa0}.tab button b{display:block;font-size:20px}.tab button.on{color:var(--mid)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:5px 4px;border-bottom:1px solid #e3ecf4;vertical-align:top}th{background:var(--navy);color:#fff;font-size:12px}
+.strike{text-decoration:line-through;opacity:.5}
+input[type=text],input[type=date],select,textarea{width:100%;font:16px inherit;font-family:inherit;padding:10px;border:1.5px solid #cfdbe8;border-radius:10px;margin-bottom:8px;background:#fff}
+a.go{display:block;text-decoration:none;text-align:center}
+.sheet{position:fixed;inset:0;background:rgba(20,33,61,.5);display:none;align-items:flex-end;z-index:20}.sheet.on{display:flex}
+.sheet>div{background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-height:85vh;overflow:auto}
+.meal{background:var(--pink);border:1.5px solid #DDAEB4;border-radius:14px;padding:10px 14px;margin-bottom:8px;color:#4A1C22}
+.meal b{color:var(--pinkd)}.meal.cur{background:#EBC9CE}
+.ban{background:var(--sky);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+.ev{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #e3ecf4}.ev:last-child{border:0}.ev .tm{width:84px;flex:none;color:var(--mid);font-weight:600;font-size:14px}
+.red{background:#FDECEA;border:1.5px solid #E5736B;color:#8A1C14}.red small{color:#B3261E}.red .tag{background:#F6C9C5;color:#8A1C14}
+.wk{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.wg{display:grid;grid-template-columns:50px repeat(7,minmax(74px,1fr));gap:4px;min-width:580px}
+.wg .hd{background:var(--navy);color:#fff;font-weight:700;font-size:12px;text-align:center;padding:8px 2px;border-radius:9px}
+.wg .hd.td{background:var(--mid);box-shadow:0 0 0 2px var(--sky)}
+.wg .tm{font-size:10.5px;color:#5c6b82;line-height:1.2;padding:4px 1px;font-weight:600}
+.wg .c{border-radius:9px;padding:6px 6px;font-size:12px;font-weight:700;line-height:1.2;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.wg .c small{display:block;font-weight:500;opacity:.8;font-size:10.5px;margin-top:2px}
+.wg .x{background:#EEF2F7;color:#9aa6b8;font-weight:500}
+.wg .ent,.lg .ent{background:#FFE3C2;color:#8A3E00}.wg .mv,.lg .mv{background:#019DF4;color:#fff}.wg .pt,.lg .pt{background:#DDF3E4;color:#1B6B3A}
+.wg .fr,.lg .fr{background:#FFD6E0;color:#8A1F45}
+.wg .tt,.lg .tt{background:#E4E9F2;color:#34425C}
+.lg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.lg span{font-size:11px;font-weight:700;border-radius:8px;padding:3px 8px}
+.pm{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #e3ecf4}.pm:last-child{border:0}.pm .dt{width:62px;flex:none;color:var(--mid);font-weight:700;font-size:13px}.pm a{color:var(--mid);font-size:13px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><h1 id="hd">Hoy</h1><small id="hs"></small></div><button class="btn" id="bMeal">🍽 Comidas</button></header>
+<main>
+<section id="s-ctl" class="on"><div id="ctl"></div></section>
+<section id="s-hoy"><div id="ban"></div><div id="flow"></div><button class="btn line" style="width:100%;margin:6px 0" id="bAll">Ver todo el día</button><div id="all" style="display:none"></div><div id="check"></div></section>
+<section id="s-sem"><div id="week"></div></section>
+<section id="s-cal"><div id="cal"></div></section>
+<section id="s-rut"><div id="rutas"></div></section>
+<section id="s-moc"><div id="mochila"></div></section>
+<section id="s-tar"><h2>Añadir deber o examen</h2><div class="card"><select id="hT"><option value="deber">Deber</option><option value="examen">Examen</option></select><input id="hS" type="text" placeholder="Asignatura"><input id="hX" type="text" placeholder="Qué hay que hacer / estudiar"><input id="hD" type="date"><button class="btn dark" id="hA" style="width:100%">Añadir al checklist</button><small id="hM" style="display:block;color:#B3261E;margin-top:6px"></small><small style="display:block;color:#5c6b82;margin-top:8px">Los exámenes se añaden también al calendario y salen en el checklist diario durante los 4 días anteriores.</small></div><div id="hwl"></div>
+<h2>Pendientes</h2><div class="card"><input id="tX" type="text" placeholder="Qué hay pendiente (ej. Buscar bono Renfe)"><input id="tD" type="date"><button class="btn dark" id="tA" style="width:100%">Añadir pendiente</button><small id="hM2" style="display:block;color:#B3261E;margin-top:6px"></small><small style="display:block;color:#5c6b82;margin-top:8px">Sale en el checklist desde ese día y, si no se hace, se arrastra en rojo hasta que se marque.</small></div><div id="tdl"></div>
+<h2>Notas</h2><div class="card"><select id="nT"><option value="profe">Para un profesor/a</option><option value="entrenador">Para el entrenador</option><option value="mama">Para mamá</option><option value="otros">Para otros</option></select><input id="nW" type="text" placeholder="¿Para quién?" style="display:none"><textarea id="nX" rows="2" placeholder="Escribe la nota"></textarea><button class="btn dark" id="nA" style="width:100%">Guardar nota</button></div><div id="nl"></div></section>
+</main>
+<nav class="tab"><button class="on" data-s="ctl"><b>📊</b>Control</button><button data-s="hoy"><b>📍</b>Hoy</button><button data-s="sem"><b>🗓</b>Semana</button><button data-s="cal"><b>📅</b>Calendario</button><button data-s="tar"><b>📝</b>Tareas</button></nav>
+<div class="sheet" id="sh"><div id="shc"></div></div>
+<script>
+const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function now(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'}))}
+const wdOf=d=>(d.getDay()+6)%7;
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const M=h=>{const[a,b]=h.split(':');return +a*60+ +b};
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+// ---------- datos ----------
+const P=[['08:10','09:05'],['09:10','10:05'],['10:05','11:00'],['11:30','12:25'],['12:25','13:20'],['13:20','14:15']];
+const A='apoyo';
+const CL=[
+[['Matemáticas'],['Cs. Computación','AINF'],['Inglés'],['Lengua',0,A],['Geografía','A28'],['Educación en Valores']],
+[['Física y Química'],['Matemáticas'],['Educación Física','GYM1'],['Lengua'],['Tecnología','WS']],
+[['Matemáticas',0,A],['Lengua',0,A],['Geografía'],['Cs. Computación'],['Tutoría','A28'],['Inglés']],
+[['Tecnología','WS'],['Educación Física','GYM1'],['Inglés'],['Religión','A28'],['Lengua']],
+[['Educación Física','GYM2'],['Inglés'],['Tecnología','AINF'],['Matemáticas',0,A],['Geografía'],['Física y Química']]];
+const TARDE={1:[['15:00','16:00','Inglés'],['16:00','17:00','Plástica','AUDIIB']],3:[['15:00','16:00','Plástica','AUDIIB'],['16:00','17:00','Física y Química']]};
+const MAGL='Movistar Academy Magariños (Pabellón), C/ Serrano 129, Madrid';
+const MATCHES=[['2026-12-12','M. E. Sagi Vela - Arganzuela Centro Rojo',MAGL],['2026-12-19','Abaco 013 - M. E. Sagi Vela','Pabellón Colegio Ábaco, Avda. de la Peseta 8, Madrid'],['2027-01-16','M. E. Sagi Vela - Valdefuentes Basket Futuro A',MAGL],['2027-01-23','Madrid Villa de Vallecas Azul - M. E. Sagi Vela','Pabellón Cerro Almodóvar, C/ Cerro Almodóvar 9, Madrid'],['2027-01-30','M. E. Sagi Vela - Becerril de la Sierra',MAGL],['2027-02-06','C.B. Ciudad de Móstoles - M. E. Sagi Vela','Pabellón Los Rosales, C/ Lilas s/n (frente nº 7), Móstoles'],['2027-02-13','M. E. Sagi Vela - Colegio Miramadrid Paracuellos "A"',MAGL],['2027-02-20','C.B. Moratalaz "B" - M. E. Sagi Vela','Pabellón José Luis Fernández Cano, C/ Hacienda de Pavones 223, Madrid'],['2027-02-27','M. E. Sagi Vela - C.B. Perales',MAGL],['2027-03-06','C.B. Villa de Valdemoro "B" - M. E. Sagi Vela','Jesús España (Pista 1), C/ Neptuno 4, Valdemoro'],['2027-03-13','M. E. Sagi Vela - Brains Arturo Soria',MAGL],['2027-04-02','Arganzuela Centro Rojo - M. E. Sagi Vela','CEIP Perú, C/ Baleares 18, Madrid'],['2027-04-09','M. E. Sagi Vela - Abaco 013',MAGL],['2027-04-16','Valdefuentes Basket Futuro A - M. E. Sagi Vela','Colegio Valdefuentes (descubierto), C/ Ana de Austria 6, Madrid'],['2027-04-23','M. E. Sagi Vela - Madrid Villa de Vallecas Azul',MAGL]];
+let PM=MATCHES,MT={};const setMT=l=>{PM=l;MT={};l.forEach(x=>MT[x[0]]={t:x[1],loc:x[2],time:x[3]||''})};setMT(MATCHES);
+const mtit=t=>{let u=String(t).replace(/^#partido\S*\s*\(?/i,'').replace(/^🏀\s*/,'').replace(/\)\s*$/,'').replace(/Movistar Estudiantes Sagi Vela/g,'M. E. Sagi Vela');const p=u.split('-');return p.length==2?p[0].trim()+' - '+p[1].trim():u};
+const NOAPI=false;
+const MAPS=(o,d,m)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode='+m;
+const MC='Calle Manuel Tovar 14, Madrid',CO='Colegio Sagrado Corazón Fuencarral, Madrid',RC='Calle de la Estrada 10, Madrid',MG='Calle de Serrano 129, Madrid';
+const NEV='40.4422409,-3.6885846',EXT='40.442314,-3.688298',VAL='40.4910726,-3.6940754';
+const RT={cole:['micampus → colegio',MAPS(MC,CO,'walking')],micampus:['colegio → micampus',MAPS(CO,MC,'walking')],toNev:['micampus → La Nevera',MAPS(MC,NEV,'transit')],backNev:['La Nevera → micampus',MAPS(NEV,MC,'transit')],toExt:['micampus → Exteriores Ramiro de Maeztu',MAPS(MC,EXT,'transit')],backExt:['Exteriores Ramiro de Maeztu → micampus',MAPS(EXT,MC,'transit')],fran:['micampus → pistas de Valverde (Fran)',MAPS(MC,VAL,'walking')],backFran:['pistas de Valverde → micampus',MAPS(VAL,MC,'walking')],sun:['micampus → Magariños (domingo)',MAPS(MC,MG,'transit')]};
+const PL={plNev:['📍 La Nevera','https://maps.app.goo.gl/w9SnSDxFB1rQowRr9'],plExt:['📍 Exteriores Ramiro de Maeztu','https://maps.app.goo.gl/3SyZQos38cNSFtXz7'],plFran:['📍 Pistas de Valverde (Fran)','https://maps.app.goo.gl/bBdb16LzgD7BiMXx6']};
+const SC={'Matemáticas':['#DDE8FB','#1F3F8A'],'Lengua':['#FBE3E6','#8A1F33'],'Inglés':['#E3F4DD','#2F6B1F'],'Física y Química':['#EADFF7','#5B2E91'],'Geografía':['#FCEFD3','#8A5A00'],'Educación Física':['#D6F2EF','#13675F'],'Tecnología':['#E1E6EE','#34425C'],'Cs. Computación':['#D6ECF8','#0B5A80'],'Religión':['#F1E7DA','#6B4A24'],'Tutoría':['#F6F1C6','#6B6200'],'Educación en Valores':['#F7DFEE','#8A2A6B'],'Plástica':['#FDE2D2','#9A4210']};
+const sc=n=>SC[n]?`background:${SC[n][0]};color:${SC[n][1]}`:'';
+const fdm=s=>s.slice(8,10)+'/'+s.slice(5,7);
+// ---------- calendario escolar 2026-27 (Madrid) ----------
+const NOL={};const SCH=[
+['2026-12-07','2026-12-07','Puente · sin cole'],['2026-12-08','2026-12-08','Festivo · Inmaculada'],
+['2026-12-23','2027-01-06','Vacaciones de Navidad'],['2027-01-07','2027-01-08','Día no lectivo'],
+['2027-02-12','2027-02-12','Día no lectivo'],['2027-02-15','2027-02-15','Día no lectivo'],
+['2027-03-19','2027-03-19','Día no lectivo'],['2027-03-22','2027-03-28','Vacaciones de Semana Santa'],['2027-03-29','2027-03-29','Día no lectivo']];
+const EVT={'2027-06-10':'Evaluación final ordinaria','2027-06-11':'Evaluación final ordinaria','2027-06-14':'Repaso y actividades formativas','2027-06-15':'Repaso y actividades formativas','2027-06-16':'Repaso y actividades formativas','2027-06-17':'Repaso y actividades formativas','2027-06-18':'Evaluación final ordinaria','2027-06-25':'Último día lectivo'};
+SCH.forEach(([a,b,t])=>{const e=new Date(b+'T12:00');for(let d=new Date(a+'T12:00');d<=e;d.setDate(d.getDate()+1)){if((d.getDay()+6)%7<5)NOL[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')]=t}});
+function tl(d){const w=wdOf(d),k=key(d),L=[];
+const add=(s,e,t,x,r,kind)=>L.push({s:M(s),e:M(e),t,x:x||'',r,kind});
+if(w<5&&!NOL[k]){add('07:00','07:30','Levantarse');add('07:30','07:45','Desayuno','comedor (abierto hasta las 9:30)',0,'meal');add('07:45','08:00','Ruta micampus → colegio','','cole');add('08:00','08:10','En el cole','primera clase 8:10');
+CL[w].forEach((c,i)=>{if(i==3)add('11:00','11:30','Recreo');add(P[i][0],P[i][1],c[0],(c[1]||'')+(c[2]?(c[1]?' · ':'')+'hora de apoyo':''))});
+if(w==1||w==3){add('13:20','13:35','Ruta colegio → micampus','','micampus');add('13:35','14:10','Comida','comedor',0,'meal');add('14:40','15:00','Vuelta al cole','','cole');TARDE[w].forEach(c=>add(c[0],c[1],c[2],c[3]||''));add('17:00','17:30','Ruta colegio → micampus','≈15 min a pie','micampus');
+if(w==1)add('17:30','19:00','Mercadona + colada','recoger la colada a las 19:00');
+else{add('17:30','17:50','Limpieza');add('17:50','18:15','Ruta al entreno con Fran','pistas de Valverde','fran');add('18:15','19:15','Entreno con Fran','Pistas Polideportivas de Valverde','plFran');add('19:15','19:45','Vuelta a micampus','','backFran')}}
+else{add('14:15','14:30','Ruta colegio → micampus','','micampus');add('14:30','15:10','Comida','comedor',0,'meal');
+if(w==4&&k<'2026-12-11')add('15:15','18:00','Entreno pendiente','desde el 11 de diciembre',0,'off');
+else{const ex=w==4;add('15:15','16:30','Ruta al entreno','Cercanías Ramón y Cajal ≈15:30 → Nuevos Ministerios → Serrano',ex?'toExt':'toNev');add('16:30','18:00','Entreno de baloncesto',ex?'Exteriores del Colegio Ramiro de Maeztu':'La Nevera',ex?'plExt':'plNev');add('18:15','19:10','Vuelta a micampus','tren hacia Mirasierra-Paco de Lucía',ex?'backExt':'backNev')}}
+add(w==3?'19:45':'19:30','20:30','Repasar, estudiar, leer');add('20:30','21:30','Cena','comedor (abierto hasta las 22:30)',0,'meal')}
+else{if(NOL[k])add('08:00','08:30','🏖 Sin cole',NOL[k]);add('08:30','10:30','Desayuno','comedor',0,'meal');
+if(w==6)add('11:15','12:45','Entreno con Fran','Magariños · pista por confirmar','sun');
+const m=MT[k];if(m){const hm=/^\d/.test(m.time);const st=hm?m.time:'10:00';add(st,fmt(M(st)+90),'🏀 '+m.t,(m.loc||'')+(hm?'':' · hora por confirmar'),['Cómo llegar',MAPS(MC,m.loc||MG,'transit')])}}
+if(w==4)add('12:00','12:15','Organizar traslado al partido del sábado');
+if([1,3,6].includes(w))add('22:00','22:15','Tirar la basura');add('22:30','23:00','Ducharse');
+return L.sort((a,b)=>a.s-b.s)}
+
+// ---------- estado (local + copia en la Hoja de Google) ----------
+const API='https://script.google.com/macros/s/AKfycbxNplMJ-fcq_5E_Lo-ziw76A8FwdYQrw1y0mkeK5badIM37wmiEHGjPvMGBsMwZQITRMA/exec';
+const call=(a,x)=>fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a},x||{}))}).then(r=>r.json()).then(j=>j.r);
+let S;try{S=JSON.parse(localStorage.getItem('m2627'))||{}}catch(e){S={}}
+const norm=()=>{S.done=S.done||{};S.hw=S.hw||[];S.notes=S.notes||[];S.sch=S.sch||{};S.todo=S.todo||[];if(!S.seeded){S.seeded=1;S.todo.push({id:'seed-bono',txt:'Buscar Bono Renfe',due:'2026-12-09',done:false},{id:'seed-justo',txt:'Pedir disculpas a Justo (portero del colegio)',due:'2026-12-10',done:false})}};
+S.start=S.start||key(now());S.t=S.t||0;norm();const mergeS=R=>{if(!R)return;const A=S,nw=(A.t||0)>=(R.t||0);const del=Object.assign({},R.del,A.del);const lst=k=>{const m={};(nw?[R[k]||[],A[k]||[]]:[A[k]||[],R[k]||[]]).forEach(l=>l.forEach(x=>{const p=m[x.id];m[x.id]=p?Object.assign({},p,x,{done:p.done||x.done}):x}));return Object.keys(m).filter(i=>!del[i]).map(i=>m[i])};const mo=k=>{const o={};(nw?[R[k]||{},A[k]||{}]:[A[k]||{},R[k]||{}]).forEach(x=>Object.keys(x).forEach(d=>{o[d]=Object.assign({},o[d],x[d])}));return o};S=Object.assign({},R,A,{del:del,hw:lst('hw'),todo:lst('todo'),notes:lst('notes'),done:mo('done'),sch:mo('sch'),t:Math.max(A.t||0,R.t||0)});norm()};const delItem=id=>{S.del=S.del||{};S.del[String(id)]=Date.now();['hw','todo','notes'].forEach(k=>{S[k]=S[k].filter(x=>String(x.id)!==String(id))});save()};
+let syncTimer=null;
+function push(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>{
+const labels={};for(let i=0;i<7;i++){const d=new Date(now());d.setDate(d.getDate()+i-3);const{I,P2,X}=items(d);I.concat(P2,X).forEach(x=>labels[x.id]=x.t)}
+Object.keys(CARRY).forEach(id=>labels[id]=CARRY[id]);
+call('state').then(r=>{try{mergeS(r&&JSON.parse(r))}catch(e){}}).catch(()=>{}).then(()=>call('sync',{s:JSON.stringify({raw:S,labels})})).catch(()=>{})},1500)}
+const save=()=>{S.t=Date.now();try{localStorage.setItem('m2627',JSON.stringify(S))}catch(e){}push()};
+try{localStorage.setItem('m2627',JSON.stringify(S))}catch(e){}
+call('state').then(r=>{try{const R=r&&JSON.parse(r);if(R){const b=JSON.stringify(S);mergeS(R);if(JSON.stringify(S)!==b){try{localStorage.setItem('m2627',JSON.stringify(S))}catch(e){}render();push()}}}catch(e){}}).catch(()=>{});
+// ---------- calendario #martín26/27 ----------
+let EV=null,EVERR='';
+function loadEv(){
+call('events',{n:14}).then(r=>{EV=((r&&r.events)||[]).map(e=>Object.assign({},e,{start:new Date(e.start).getTime(),end:new Date(e.end).getTime()}));EVERR=(r&&r.error)||'';renderCal()}).catch(()=>{EVERR='No se pudo cargar el calendario.';renderCal()})}
+function loadMatches(){call('matches',{n:330}).then(r=>{const l=((r&&r.events)||[]).map(e=>{const dt=new Date(e.start);const k=dt.toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});const tm=e.allDay?'':dt.toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'});return[k,mtit(e.title),e.loc||'',tm]}).sort((a,b)=>a[0]>b[0]?1:-1);if(l.length){setMT(l);renderCal();render()}}).catch(()=>{})}
+function renderCal(){
+const tz='Europe/Madrid';let h='<h2 style="margin-top:0">Calendario #martín26/27 · próximos 14 días</h2><button class="btn line" style="width:100%;margin-bottom:10px" id="bCal">↻ Actualizar</button>';
+const fd=s=>new Date(s+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+const td=key(now());const up=PM.filter(x=>x[0]>=td).slice(0,12);
+h+='<h2>Próximos partidos</h2><div class="card">'+(up.length?up.map(x=>`<div class="pm"><div class="dt">${new Date(x[0]+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}${x[3]?'<br><small>'+x[3]+'</small>':''}</div><div><b>🏀 ${esc(x[1])}</b><br>${x[2]?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[2])}">📍 ${esc(x[2])}</a>`:''}</div></div>`).join(''):'Sin partidos próximos.')+'</div>';
+h+='<h2>Días sin cole (calendario escolar)</h2><div class="card">'+SCH.filter(x=>x[1]>=key(now())).map(x=>`<div class="ev"><div class="tm">${x[0]==x[1]?fd(x[0]):fd(x[0])+' – '+fd(x[1])}</div><div>${esc(x[2])}</div></div>`).join('')+'<div class="ev"><div class="tm">10–25 jun</div><div>Evaluación, repaso y último día lectivo (25 jun)</div></div></div>';
+if(EVERR)h+=`<div class="card">${esc(EVERR)}</div>`;
+else if(!EV)h+='<div class="card">Cargando…</div>';
+else if(!EV.length)h+='<div class="card">No hay eventos en estos días.</div>';
+else{const g={};EV.sort((a,b)=>a.start-b.start).forEach(e=>{const k=new Date(e.start).toLocaleDateString('es-ES',{timeZone:tz,weekday:'long',day:'numeric',month:'long'});(g[k]=g[k]||[]).push(e)});
+for(const k in g){h+=`<h2>${esc(k)}</h2><div class="card">`+g[k].map(e=>{const t=e.allDay?'Todo el día':new Date(e.start).toLocaleTimeString('es-ES',{timeZone:tz,hour:'2-digit',minute:'2-digit'})+'–'+new Date(e.end).toLocaleTimeString('es-ES',{timeZone:tz,hour:'2-digit',minute:'2-digit'});
+return `<div class="ev"><div class="tm">${t}</div><div>${esc(e.title)}${e.loc?`<small style="display:block;color:#5c6b82">${esc(e.loc)}</small>`:''}</div></div>`}).join('')+'</div>'}}
+$('#cal').innerHTML=h}
+const CARRY={leer:'Leer',mercadona:'Mercadona',colada:'Colada',limpieza:'Limpieza'};
+function sched(d,id){const w=wdOf(d);return id=='leer'?w<7:id=='mercadona'||id=='colada'?w==1:id=='limpieza'?w==3:false}
+const isDone=(k,id)=>!!(S.done[k]&&S.done[k][id]);
+function carried(today){const out=[];const t=new Date(today);t.setHours(12);
+for(const id in CARRY){let unresolved=false;for(let i=1;i<=21;i++){const d=new Date(t);d.setDate(d.getDate()-i);const k=key(d);if(k<S.start)break;if(isDone(k,id))break;if(sched(d,id)){unresolved=true;break}}if(unresolved)out.push(id)}return out}
+function items(d){const w=wdOf(d),I=[];const n=new Date(d);n.setDate(n.getDate()+1);const wn=wdOf(n);
+I.push({id:'leer',t:'Leer'});
+if(w<5&&!NOL[key(d)])I.push({id:'estudiar',t:'Repasar y estudiar',s:w==3?'19:45–20:30':'19:30–20:30'});
+if(w==1){I.push({id:'mercadona',t:'Mercadona'},{id:'colada',t:'Colada (recoger a las 19:00)'})}
+if(w==3)I.push({id:'limpieza',t:'Limpieza (17:30)'});
+if(w==4)I.push({id:'tras-sab',t:'Organizar traslado al partido del sábado'});
+
+if([1,3,6].includes(w))I.push({id:'basura',t:'Tirar la basura'});
+I.push({id:'ducha',t:'Ducharse (por la noche)'});
+const X=[],dk=key(d),d0=new Date(dk+'T12:00');S.hw.forEach(x=>{if(x.type=='examen'&&!x.done){const df=Math.round((new Date(x.due+'T12:00')-d0)/864e5);if(df>=1&&df<=4)X.push({id:'ex'+x.id,t:'Estudiar examen '+x.subj.replace(/\.$/,'')+(x.txt&&!/^estudiar\.?$/i.test(x.txt)?' '+x.txt:'')+' ('+fdm(x.due)+')'})}});
+const P2=[];if(wn<5&&!NOL[key(n)]){P2.push({id:'p-moc',t:'Mochila del cole lista',s:CL[wn].map(c=>c[0]).join(', ')});P2.push({id:'p-ropa',t:wn==0||wn==2?'Ropa formal preparada':'Chándal preparado'});
+if(wn==0||wn==2)P2.push({id:'p-bal',t:'Mochila de baloncesto lista',s:'zapatillas, camiseta de entreno, bono cercanías y metro (a mano), powerbank'})}
+P2.push({id:'p-cargar',t:'Móvil y powerbank cargando'});
+return{I,P2,X}}
+// ---------- vistas ----------
+let cur=now();const tick=()=>{cur=now();render()};
+function render(){const d=cur,k=key(d),w=wdOf(d),mm=d.getHours()*60+d.getMinutes();
+$('#hd').textContent=DN[w];$('#hs').textContent=d.toLocaleDateString('es-ES',{day:'numeric',month:'long'})+' · '+fmt(mm);
+const L=tl(d);let ci=L.findIndex(e=>e.s<=mm&&mm<e.e);let ni=L.findIndex(e=>e.s>mm);
+let pi=-1;L.forEach((e,i)=>{if(e.e<=mm)pi=i});
+const rb=e=>e.r&&RT[e.r]?`<a href="${RT[e.r][1]}" target="_blank" rel="noopener" class="btn dark" style="display:inline-block;margin-top:10px;text-decoration:none">🗺 ${RT[e.r][0]}</a>`:'';
+let h='';
+if(pi>=0&&pi!==ci)h+=`<div class="card prev">${fmt(L[pi].s)} · ${esc(L[pi].t)}</div>`;
+if(ci>=0){const e=L[ci];h+=`<div class="card now"><div class="h">AHORA · hasta las ${fmt(e.e)}</div><div class="t">${esc(e.t)}</div><div class="h">${esc(e.x)}</div><div class="bar"><i style="width:${Math.round((mm-e.s)/(e.e-e.s)*100)}%"></i></div>${rb(e)}</div>`}
+else h+=`<div class="card now"><div class="h">AHORA</div><div class="t">Tiempo libre</div></div>`;
+if(ni>=0){const e=L[ni];h+=`<div class="card next">${fmt(e.s)} · ${esc(e.t)}${e.x?' — '+esc(e.x):''}</div>`}
+$('#flow').innerHTML=h;
+$('#all').innerHTML=L.map(e=>`<div class="card prev" style="opacity:${e.e<=mm?.45:1}"><b>${fmt(e.s)}–${fmt(e.e)}</b> ${esc(e.t)} <small>${esc(e.x)}</small></div>`).join('');
+const{I,P2,X}=items(d);const car=carried(d);const have=new Set(I.map(i=>i.id));
+const row=(i,tag)=>`<label class="chk ${isDone(k,i.id)?'done':''}"><input type="checkbox" data-id="${i.id}" ${isDone(k,i.id)?'checked':''}><span>${esc(i.t)}${tag?`<span class="tag">pendiente</span>`:''}${i.s?`<small>${esc(i.s)}</small>`:''}</span></label>`;
+let c='';const pend=car.filter(id=>!have.has(id));
+if(pend.length)c+='<h2>Pendientes de días anteriores</h2>'+pend.map(id=>row({id,t:CARRY[id]},1)).join('');
+const tds=S.todo.filter(x=>!x.done&&x.due<=k).sort((a,b)=>a.due>b.due?1:-1);
+if(tds.length)c+='<h2>Pendientes</h2>'+tds.map(x=>`<label class="chk ${x.due<k?'red':''}"><input type="checkbox" data-td="${x.id}"><span>${esc(x.txt)}${x.due<k?`<span class="tag">desde el ${fdm(x.due)}</span>`:''}</span></label>`).join('');
+c+='<h2>Hoy</h2>'+X.map(i=>row(i)).join('')+I.map(i=>row(i,car.includes(i.id))).join('');
+c+='<h2>Esta noche · preparar mañana</h2>'+P2.map(i=>row(i)).join('');
+const tk=key(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1));
+const hw=S.hw.filter(x=>!x.done&&(x.type=='deber'?key(new Date(+x.id))<=k:x.due<=tk)).sort((a,b)=>a.due>b.due?1:-1);
+if(hw.length)c+='<h2>Deberes y exámenes</h2>'+hw.map(x=>`<label class="chk ${x.due<k?'red':''}"><input type="checkbox" data-hw="${x.id}"><span>${x.type=='examen'?'📕 Examen':'✏️ '} ${esc(x.subj)}: ${esc(x.txt)}<small>${x.due<k?'¡atrasado! ':x.due==k?'para hoy':x.due==tk?'para mañana':'para el'} ${fdm(x.due)}</small></span></label>`).join('');
+$('#check').innerHTML=c;
+const nt=NOL[k]?`<div class="ban">🏖 Hoy no hay cole: ${esc(NOL[k])}</div>`:EVT[k]?`<div class="ban">📌 ${esc(EVT[k])}</div>`:'';
+$('#ban').innerHTML=nt;
+const tdw=wdOf(d);let t='<div class="wk"><div class="wg"><div></div>'+DN.slice(0,7).map((x,j)=>`<div class="hd ${j==tdw?'td':''}">${x.slice(0,3)}</div>`).join('');
+for(let i=0;i<6;i++){t+=`<div class="tm">${i+1}ª<br>${P[i][0]}</div>`;for(let j=0;j<7;j++){const c=j<5?CL[j][i]:0;if(j>4)continue;t+=c?`<div class="c" style="${sc(c[0])}">${esc(c[0])}${c[2]?'<small>apoyo</small>':''}</div>`:'<div class="c x">ruta</div>'}}
+t+='<div class="tm">Tarde<br>15:00</div>';for(let j=0;j<5;j++){t+=TARDE[j]?`<div class="c tt">${TARDE[j].map(c=>esc(c[2])).join('<small>+</small>')}<small>15:00–17:00</small></div>`:'<div class="c x">–</div>'}
+t+='<div class="tm">Entreno<br>16:30</div>';for(let j=0;j<5;j++){t+=j==1?'<div class="c x">Mercadona + colada</div>':j==3?'<div class="c ent">Fran 18:15–19:15<small>Valverde</small></div>':j==4?'<div class="c mv">16:30–18:00<small>Exteriores R. Maeztu (desde 11/12)</small></div>':'<div class="c mv">16:30–18:00<small>La Nevera</small></div>'}
+const wd=j=>{const x=new Date(d);x.setDate(x.getDate()+j-tdw);return items(x).I.map(z=>'<small>☐ '+esc(z.t)+'</small>').join('')};t+='<div class="c pt" style="grid-column:7;grid-row:2/span 8;justify-content:flex-start;align-items:flex-start;text-align:left;gap:3px">🏀 Partido todo el día<small>según calendario</small></div><div style="grid-column:8;grid-row:2/span 3"></div><div style="grid-column:8;grid-row:7/span 3"></div><div class="c mv" style="grid-column:8;grid-row:5/span 2">Fran 11:15–12:45<small>Magariños (pista por confirmar)</small></div>';t+='</div></div><div class="lg"><span class="mv">Entreno Movistar</span><span class="ent">Fran (jueves)</span><span class="pt">Partido</span><span class="tt">Clases de tarde</span></div>';
+$('#week').innerHTML=t;
+$('#rutas').innerHTML='<h2>Rutas</h2>'+Object.values(RT).map(r=>`<a class="btn dark card go" target="_blank" rel="noopener" href="${r[1]}">🗺 ${r[0]}</a>`).join('')+'<div class="card"><b>Al entreno:</b> micampus → C/ La Estrada 10 A (Cercanías Ramón y Cajal, sin pasar por el hospital) → escaleras del paso inferior → andén dirección Alcalá de Henares (C-7) o Guadalajara (C-8) → Nuevos Ministerios (≈9 min).<br><b>De Nuevos Ministerios a Magariños (Serrano 129):</b><br>• <b>A pie:</b> cambia de andén → salida calle Serrano → Serrano 129.<br>• <b>En metro:</b> línea 6 (andén 2, sentido Avenida de América) → 1 parada hasta <b>República Argentina</b>, que queda más cerca → sal y sigue hasta Serrano 129.<br><small>Metro L6: de domingo a jueves cierra a las 23:00 y algunos fines de semana hay cortes; mira Metro de Madrid.</small><br><b>Vuelta:</b> al revés, andén dirección Príncipe Pío (C-7) o Villalba / Cercedilla (C-8).</div><a class="btn line card go" target="_blank" rel="noopener" href="https://tiempo-real.renfe.com">🚆 Dónde está mi tren (Renfe en directo)</a>';
+const wn=wdOf(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1));
+const tkd=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),tkk=key(tkd);S.sch[tkk]=S.sch[tkk]||{};
+const subs=wn<5&&!NOL[tkk]?[...new Set(CL[wn].map(c=>c[0]))]:[];
+$('#mochila').innerHTML='<h2>Mochila del cole · mañana ('+DN[wn]+')</h2>'+(subs.length?subs.map(n=>`<label class="chk ${S.sch[tkk][n]?'done':''}"><input type="checkbox" data-sch="${esc(n)}" ${S.sch[tkk][n]?'checked':''}><span>${esc(n)}</span></label>`).join('')+'<button class="btn line" id="schR" style="width:100%;margin:6px 0">Vaciar marcas del cole</button>':'<div class="card">Sin cole mañana</div>')+'<h2>Mochila de baloncesto</h2>'+['Zapatillas','Camiseta de entreno','Bono cercanías y metro (a mano)','Powerbank'].map((x,i)=>`<label class="chk"><input type="checkbox" data-bag="${i}" ${S['bag'+i]?'checked':''}><span>${x}</span></label>`).join('')+'<button class="btn line" id="bagR" style="width:100%">Vaciar marcas</button>';
+$('#hwl').innerHTML=S.hw.length?'<h2>Apuntados</h2>'+S.hw.map(x=>`<div class="card ${x.done?'strike':''}">${x.type=='examen'?'📕':'✏️'} <b>${esc(x.subj)}</b> · ${esc(x.txt)}<br><small>${x.due}</small></div>`).join(''):'';
+$('#tdl').innerHTML=S.todo.length?'<h2>Pendientes apuntados</h2>'+S.todo.map(x=>`<div class="card ${x.done?'strike':''}">${esc(x.txt)}<br><small>${fdm(x.due)}${x.done?' · hecho':''}</small></div>`).join(''):'';
+$('#nl').innerHTML=S.notes.map(x=>`<div class="card">${x.to=='mama'?'💌 Para mamá':x.to=='entrenador'?'🏀 Para el entrenador':x.to=='otros'?'✉️ Para '+esc(x.who||'otros'):'🧑‍🏫 Para profesor/a'}<br>${esc(x.txt)}<br><small>${x.date}</small></div>`).join('');
+
+}
+// ---------- comidas ----------
+function meals(d){const w=wdOf(d),mm=d.getHours()*60+d.getMinutes();
+const L=w<5?[['Desayuno','07:30','09:30','sal a las 7:45'],['Comida','13:30','15:30',w==1||w==3?'sales del cole 13:20 · vuelves 14:40':'sales del cole ≈14:15'],['Cena','20:30','22:30','']]:[['Desayuno','08:30','10:30','']];
+let h='<h2 style="margin-top:0">Horario de comidas · '+DN[w]+'</h2>';
+L.forEach(m=>{const o=M(m[1])<=mm&&mm<M(m[2]);const st=o?`<b>Abierto ahora</b> · cierra a las ${m[2]} (en ${M(m[2])-mm} min)`:M(m[1])>mm?`Abre a las ${m[1]} (en ${M(m[1])-mm} min)`:'Ya cerró';
+h+=`<div class="meal ${o?'cur':''}"><b>${m[0]}</b> · ${m[1]}–${m[2]}<br>${st}${m[3]?'<br><small>'+m[3]+'</small>':''}</div>`});
+if(w>=5)h+='<div class="meal">Comida y cena del fin de semana: horario por confirmar.</div>';
+return h+'<button class="btn dark" style="width:100%" id="bClose">Cerrar</button>'}
+// ---------- eventos ----------
+document.addEventListener('change',e=>{const t=e.target,k=key(cur);
+if(t.dataset.id){S.done[k]=S.done[k]||{};S.done[k][t.dataset.id]=t.checked;save();render()}
+if(t.dataset.hw){const x=S.hw.find(y=>y.id==t.dataset.hw);if(x)x.done=t.checked;save();render()}
+if(t.dataset.bag){S['bag'+t.dataset.bag]=t.checked;save()}
+if(t.dataset.sch){const g=key(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1));S.sch[g]=S.sch[g]||{};S.sch[g][t.dataset.sch]=t.checked;save();render()}
+if(t.dataset.td){const x=S.todo.find(y=>y.id==t.dataset.td);if(x)x.done=t.checked;save();render()}
+if(t.id=='nT')$('#nW').style.display=t.value=='otros'?'block':'none';});
+document.addEventListener('click',e=>{const t=e.target;
+const tb=t.closest&&t.closest('button[data-s]');if(tb){document.querySelectorAll('.tab button').forEach(b=>b.classList.toggle('on',b==tb));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id=='s-'+tb.dataset.s));scrollTo(0,0);if(tb.dataset.s=='cal')loadEv()}
+if(t.id=='bCal'){EV=null;renderCal();loadEv()}
+if(t.id=='bAll'){const a=$('#all');a.style.display=a.style.display=='none'?'block':'none'}
+if(t.id=='bMeal'){$('#shc').innerHTML=meals(cur);$('#sh').classList.add('on')}
+if(t.id=='bClose'||t.id=='sh')$('#sh').classList.remove('on');
+if(t.id=='schR'){delete S.sch[key(new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1))];save();render()}
+if(t.id=='bagR'){for(let i=0;i<4;i++)delete S['bag'+i];save();render()}
+if(t.id=='hA'){const s=$('#hS').value.trim(),x=$('#hX').value.trim(),d=$('#hD').value;if(!s||!d){$('#hM').textContent='Falta '+(!s&&!d?'la asignatura y la fecha':!s?'la asignatura':'la fecha');return}$('#hM').textContent='';const ty=$('#hT').value;const o={id:Date.now(),type:ty,subj:s,txt:x,due:d};S.hw.push(o);if(ty=='examen')call('exam',{t:'Examen '+s.replace(/\.$/,'')+(x?': '+x:''),d}).then(r=>{if(r&&r.ok){o.cal=1;save()}}).catch(()=>{});['#hS','#hX','#hD'].forEach(i=>$(i).value='');save();render()}
+if(t.id=='nA'){const x=$('#nX').value.trim();if(!x)return;S.notes.unshift({to:$('#nT').value,who:$('#nW').value.trim(),txt:x,date:key(cur)});$('#nX').value='';$('#nW').value='';save();render()}
+if(t.id=='tA'){const x=$('#tX').value.trim();if(!x){$('#hM2').textContent='Escribe qué hay pendiente';return}$('#hM2').textContent='';S.todo.push({id:'t'+Date.now(),txt:x,due:$('#tD').value||key(cur),done:false});$('#tX').value='';$('#tD').value='';save();render()}
+});
+function ensureCal(){S.hw.filter(x=>x.type=='examen'&&!x.done&&!x.cal&&x.due>=key(now())).forEach(x=>{x.cal=1;call('exam',{t:'Examen '+x.subj.replace(/\.$/,'')+(x.txt?': '+x.txt:''),d:x.due}).then(r=>{if(r&&r.ok)save();else x.cal=0}).catch(()=>{x.cal=0})})}
+function renderCtl(){const d=now(),k=key(d);$('#hd').textContent='Control de Martín';
+const tk=key(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1));
+const pc=dd=>{const kk=key(dd),it=items(dd),all=[].concat(it.X,it.I);const dn=all.filter(x=>isDone(kk,x.id));return{all,dn,un:all.filter(x=>!isDone(kk,x.id))}};
+const t=pc(d),pr=t.all.length?Math.round(t.dn.length/t.all.length*100):0;
+let h='<div class="card now"><div class="h">HOY · '+DN[wdOf(d)]+' '+fdm(k)+'</div><div class="t">'+t.dn.length+' de '+t.all.length+' hechas · '+pr+'%</div><div class="bar"><i style="width:'+pr+'%"></i></div></div>';
+const up=S.t?new Date(S.t).toLocaleString('es-ES',{weekday:'short',hour:'2-digit',minute:'2-digit'}):'';
+if(up)h+='<div class="card prev" style="opacity:1">Última actualización de la app: <b>'+up+'</b></div>';
+h+='<h2>Pendiente hoy</h2>'+(t.un.length?t.un.map(x=>'<div class="card">⬜ '+esc(x.t)+'</div>').join(''):'<div class="card">✅ Todo hecho por ahora</div>');
+const od=S.todo.filter(x=>!x.done&&x.due<k),oh=S.hw.filter(x=>!x.done&&x.due<k);
+if(od.length||oh.length)h+='<h2>Atrasado</h2>'+od.map(x=>'<div class="chk red"><span>'+esc(x.txt)+'<small>desde el '+fdm(x.due)+'</small></span></div>').join('')+oh.map(x=>'<div class="chk red"><span>'+(x.type=='examen'?'📕 Examen ':'✏️ ')+esc(x.subj)+': '+esc(x.txt)+'<small>era para el '+fdm(x.due)+'</small></span></div>').join('');
+const lim=key(new Date(d.getFullYear(),d.getMonth(),d.getDate()+14));
+const ex=S.hw.filter(x=>!x.done&&x.due>=k&&x.due<=lim).sort((a,b)=>a.due>b.due?1:-1);
+if(ex.length)h+='<h2>Próximos 14 días</h2>'+ex.map(x=>'<div class="card">'+(x.type=='examen'?'📕 Examen ':'✏️ ')+'<b>'+esc(x.subj)+'</b> · '+esc(x.txt)+'<br><small>'+fdm(x.due)+'</small></div>').join('');
+const wn=wdOf(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1));
+if(wn<5&&!NOL[tk]){const subs=[...new Set(CL[wn].map(c=>c[0]))],sc=S.sch[tk]||{},n=subs.filter(x=>sc[x]).length;h+='<h2>Mochila de mañana</h2><div class="card">🎒 '+n+' de '+subs.length+' asignaturas preparadas'+(n<subs.length?'<br><small>Faltan: '+subs.filter(x=>!sc[x]).map(esc).join(', ')+'</small>':'')+'</div>'}
+let hist='';for(let i=1;i<=6;i++){const dd=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i),kk=key(dd);if(kk<S.start)break;const r=pc(dd),p=r.all.length?Math.round(r.dn.length/r.all.length*100):0;hist+='<div class="card"><div class="row"><b style="width:74px">'+DN[wdOf(dd)].slice(0,3)+' '+fdm(kk)+'</b><div class="bar" style="flex:1;background:#d5dbe3;margin:0"><i style="width:'+p+'%;background:'+(p>=90?'#1E6FE0':p>=60?'#6B7C93':'#B3261E')+'"></i></div><span style="width:40px;text-align:right">'+p+'%</span></div>'+(r.un.length?'<small style="display:block;color:#5c6b82;margin-top:4px">Sin hacer: '+r.un.map(x=>esc(x.t)).join(' · ')+'</small>':'')+'</div>'}
+if(hist)h+='<h2>Últimos días</h2>'+hist;
+if(S.notes.length)h+='<h2>Notas de Martín</h2>'+S.notes.slice(0,5).map(x=>'<div class="card">'+(x.to=='mama'?'💌 Para mamá':x.to=='entrenador'?'🏀 Para el entrenador':x.to=='otros'?'✉️ Para '+esc(x.who||'otros'):'🧑‍🏫 Para un profesor/a')+'<br>'+esc(x.txt)+'<br><small>'+fdm(x.date||k)+'</small></div>').join('');
+$('#ctl').innerHTML=h}
+const __r=render;render=function(){__r();renderCtl()};
+const refS=()=>call('state').then(r=>{try{mergeS(JSON.parse(r));render()}catch(e){}}).catch(()=>{});setInterval(refS,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refS()});
+render();renderCal();loadMatches();ensureCal();refS();setTimeout(ensureCal,6000);setInterval(tick,30000);
+</script></body></html>
