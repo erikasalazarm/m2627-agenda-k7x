@@ -126,7 +126,7 @@ add(w==3?'19:45':'19:30','20:30','Repasar, estudiar, leer');add('20:30','21:30',
 else{if(NOL[k])add('08:00','08:30','🏖 Sin cole',NOL[k]);add('08:30','10:30','Desayuno','comedor',0,'meal');
 if(w==6)add('11:15','12:45','Entreno con Fran','Magariños · pista por confirmar','sun');
 const m=MT[k];if(m){const hm=/^\d/.test(m.time);const st=hm?m.time:'10:00';add(st,fmt(M(st)+90),'🏀 '+m.t,(m.loc||'')+(hm?'':' · hora por confirmar'),['Cómo llegar',MAPS(MC,m.loc||MG,'transit')])}}
-if(w==4)add('19:00','19:15','Organizar traslado al partido del sábado');
+if(w==4)add('12:00','12:15','Organizar traslado al partido del sábado');
 if([1,3,6].includes(w))add('22:00','22:15','Tirar la basura');add('22:30','23:00','Ducharse');
 return L.sort((a,b)=>a.s-b.s)}
 
