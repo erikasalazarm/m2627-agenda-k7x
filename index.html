@@ -90,7 +90,7 @@ const CL=[
 [['Matemáticas',0,A],['Lengua',0,A],['Geografía'],['Cs. Computación'],['Tutoría','A28'],['Inglés']],
 [['Tecnología','WS'],['Educación Física','GYM1'],['Inglés'],['Religión','A28'],['Lengua']],
 [['Educación Física','GYM2'],['Inglés'],['Tecnología','AINF'],['Matemáticas',0,A],['Geografía'],['Física y Química']]];
-const TARDE={1:[['14:45','15:40','Inglés'],['15:45','16:40','Plástica','AUDIIB']],3:[['14:45','15:40','Plástica','AUDIIB'],['15:45','16:40','Física y Química']]};
+const TARDE={1:[['15:00','16:00','Inglés'],['16:00','17:00','Plástica','AUDIIB']],3:[['15:00','16:00','Plástica','AUDIIB'],['16:00','17:00','Física y Química']]};
 const MAGL='Movistar Academy Magariños (Pabellón), C/ Serrano 129, Madrid';
 const MATCHES=[['2026-12-12','M. E. Sagi Vela - Arganzuela Centro Rojo',MAGL],['2026-12-19','Abaco 013 - M. E. Sagi Vela','Pabellón Colegio Ábaco, Avda. de la Peseta 8, Madrid'],['2027-01-16','M. E. Sagi Vela - Valdefuentes Basket Futuro A',MAGL],['2027-01-23','Madrid Villa de Vallecas Azul - M. E. Sagi Vela','Pabellón Cerro Almodóvar, C/ Cerro Almodóvar 9, Madrid'],['2027-01-30','M. E. Sagi Vela - Becerril de la Sierra',MAGL],['2027-02-06','C.B. Ciudad de Móstoles - M. E. Sagi Vela','Pabellón Los Rosales, C/ Lilas s/n (frente nº 7), Móstoles'],['2027-02-13','M. E. Sagi Vela - Colegio Miramadrid Paracuellos "A"',MAGL],['2027-02-20','C.B. Moratalaz "B" - M. E. Sagi Vela','Pabellón José Luis Fernández Cano, C/ Hacienda de Pavones 223, Madrid'],['2027-02-27','M. E. Sagi Vela - C.B. Perales',MAGL],['2027-03-06','C.B. Villa de Valdemoro "B" - M. E. Sagi Vela','Jesús España (Pista 1), C/ Neptuno 4, Valdemoro'],['2027-03-13','M. E. Sagi Vela - Brains Arturo Soria',MAGL],['2027-04-02','Arganzuela Centro Rojo - M. E. Sagi Vela','CEIP Perú, C/ Baleares 18, Madrid'],['2027-04-09','M. E. Sagi Vela - Abaco 013',MAGL],['2027-04-16','Valdefuentes Basket Futuro A - M. E. Sagi Vela','Colegio Valdefuentes (descubierto), C/ Ana de Austria 6, Madrid'],['2027-04-23','M. E. Sagi Vela - Madrid Villa de Vallecas Azul',MAGL]];
 let PM=MATCHES,MT={};const setMT=l=>{PM=l;MT={};l.forEach(x=>MT[x[0]]={t:x[1],loc:x[2],time:x[3]||''})};setMT(MATCHES);
@@ -116,9 +116,9 @@ function tl(d){const w=wdOf(d),k=key(d),L=[];
 const add=(s,e,t,x,r,kind)=>L.push({s:M(s),e:M(e),t,x:x||'',r,kind});
 if(w<5&&!NOL[k]){add('07:00','07:30','Levantarse');add('07:30','07:45','Desayuno','comedor (abierto hasta las 9:30)',0,'meal');add('07:45','08:00','Ruta micampus → colegio','','cole');add('08:00','08:10','En el cole','primera clase 8:10');
 CL[w].forEach((c,i)=>{if(i==3)add('11:00','11:30','Recreo');add(P[i][0],P[i][1],c[0],(c[1]||'')+(c[2]?(c[1]?' · ':'')+'hora de apoyo':''))});
-if(w==1||w==3){add('13:20','13:35','Ruta colegio → micampus','','micampus');add('13:35','14:10','Comida','comedor',0,'meal');add('14:25','14:45','Vuelta al cole','','cole');TARDE[w].forEach(c=>add(c[0],c[1],c[2],c[3]||''));add('16:40','17:15','Ruta colegio → micampus','≈15 min a pie','micampus');
-if(w==1)add('17:15','19:00','Mercadona + colada','recoger la colada a las 19:00');
-else{add('17:15','17:45','Limpieza');add('17:50','18:15','Ruta al entreno con Fran','pistas de Valverde','fran');add('18:15','19:15','Entreno con Fran','Pistas Polideportivas de Valverde','plFran');add('19:15','19:45','Vuelta a micampus','','backFran')}}
+if(w==1||w==3){add('13:20','13:35','Ruta colegio → micampus','','micampus');add('13:35','14:10','Comida','comedor',0,'meal');add('14:40','15:00','Vuelta al cole','','cole');TARDE[w].forEach(c=>add(c[0],c[1],c[2],c[3]||''));add('17:00','17:30','Ruta colegio → micampus','≈15 min a pie','micampus');
+if(w==1)add('17:30','19:00','Mercadona + colada','recoger la colada a las 19:00');
+else{add('17:30','17:50','Limpieza');add('17:50','18:15','Ruta al entreno con Fran','pistas de Valverde','fran');add('18:15','19:15','Entreno con Fran','Pistas Polideportivas de Valverde','plFran');add('19:15','19:45','Vuelta a micampus','','backFran')}}
 else{add('14:15','14:30','Ruta colegio → micampus','','micampus');add('14:30','15:10','Comida','comedor',0,'meal');
 if(w==4&&k<'2026-12-11')add('15:15','18:00','Entreno pendiente','desde el 11 de diciembre',0,'off');
 else{const ex=w==4;add('15:15','16:30','Ruta al entreno','Cercanías Ramón y Cajal ≈15:30 → Nuevos Ministerios → Serrano',ex?'toExt':'toNev');add('16:30','18:00','Entreno de baloncesto',ex?'Exteriores del Colegio Ramiro de Maeztu':'La Nevera',ex?'plExt':'plNev');add('18:15','19:10','Vuelta a micampus','tren hacia Mirasierra-Paco de Lucía',ex?'backExt':'backNev')}}
@@ -171,7 +171,7 @@ function items(d){const w=wdOf(d),I=[];const n=new Date(d);n.setDate(n.getDate()
 I.push({id:'leer',t:'Leer'});
 if(w<5&&!NOL[key(d)])I.push({id:'estudiar',t:'Repasar y estudiar',s:w==3?'19:45–20:30':'19:30–20:30'});
 if(w==1){I.push({id:'mercadona',t:'Mercadona'},{id:'colada',t:'Colada (recoger a las 19:00)'})}
-if(w==3)I.push({id:'limpieza',t:'Limpieza (17:15)'});
+if(w==3)I.push({id:'limpieza',t:'Limpieza (17:30)'});
 if(w==4)I.push({id:'tras-sab',t:'Organizar traslado al partido del sábado'});
 if(w==5)I.push({id:'tras-dom',t:'Organizar traslado al partido del domingo'});
 if([1,3,6].includes(w))I.push({id:'basura',t:'Tirar la basura'});
@@ -210,8 +210,8 @@ $('#check').innerHTML=c;
 const nt=NOL[k]?`<div class="ban">🏖 Hoy no hay cole: ${esc(NOL[k])}</div>`:EVT[k]?`<div class="ban">📌 ${esc(EVT[k])}</div>`:'';
 $('#ban').innerHTML=nt;
 const tdw=wdOf(d);let t='<div class="wk"><div class="wg"><div></div>'+DN.slice(0,7).map((x,j)=>`<div class="hd ${j==tdw?'td':''}">${x.slice(0,3)}</div>`).join('');
-for(let i=0;i<6;i++){t+=`<div class="tm">${i+1}ª<br>${P[i][0]}</div>`;for(let j=0;j<7;j++){const c=j<5?CL[j][i]:0;t+=c?`<div class="c" style="${sc(c[0])}">${esc(c[0])}${c[2]?'<small>apoyo</small>':''}</div>`:j>4?'<div class="c x">'+(i==0?'Fin de semana':'')+'</div>':'<div class="c x">ruta</div>'}}
-t+='<div class="tm">Tarde<br>14:45</div>';for(let j=0;j<7;j++){t+=TARDE[j]?`<div class="c tt">${TARDE[j].map(c=>esc(c[2])).join('<small>+</small>')}<small>hasta 16:40</small></div>`:'<div class="c x">–</div>'}
+for(let i=0;i<6;i++){t+=`<div class="tm">${i+1}ª<br>${P[i][0]}</div>`;for(let j=0;j<7;j++){const c=j<5?CL[j][i]:0;if(j>4){if(i==0)t+='<div class="c x" style="grid-column:'+(j+2)+';grid-row:2/span 7;align-items:center;text-align:center">Sin cole<small>'+(j==5?'Sábado':'Domingo')+' libre</small></div>';continue}t+=c?`<div class="c" style="${sc(c[0])}">${esc(c[0])}${c[2]?'<small>apoyo</small>':''}</div>`:'<div class="c x">ruta</div>'}}
+t+='<div class="tm">Tarde<br>15:00</div>';for(let j=0;j<5;j++){t+=TARDE[j]?`<div class="c tt">${TARDE[j].map(c=>esc(c[2])).join('<small>+</small>')}<small>15:00–17:00</small></div>`:'<div class="c x">–</div>'}
 t+='<div class="tm">Entreno<br>16:30</div>';for(let j=0;j<7;j++){t+=j==1?'<div class="c x">Mercadona + colada</div>':j==3?'<div class="c ent">Fran 18:15–19:15<small>Valverde</small></div>':j==4?'<div class="c mv">16:30–18:00<small>Exteriores R. Maeztu (desde 11/12)</small></div>':j==5?'<div class="c pt">Partido<small>según calendario</small></div>':j==6?'<div class="c mv">Fran 11:15–12:45<small>Magariños (pista por confirmar)</small></div>':'<div class="c mv">16:30–18:00<small>La Nevera</small></div>'}
 t+='</div></div><div class="lg"><span class="mv">Entreno Movistar</span><span class="ent">Fran (jueves)</span><span class="pt">Partido</span><span class="tt">Clases de tarde</span></div>';
 $('#week').innerHTML=t;
@@ -227,7 +227,7 @@ $('#nl').innerHTML=S.notes.map(x=>`<div class="card">${x.to=='mama'?'💌 Para m
 }
 // ---------- comidas ----------
 function meals(d){const w=wdOf(d),mm=d.getHours()*60+d.getMinutes();
-const L=w<5?[['Desayuno','07:30','09:30','sal a las 7:45'],['Comida','13:30','15:30',w==1||w==3?'sales del cole 13:20 · vuelves 14:25':'sales del cole ≈14:15'],['Cena','20:30','22:30','']]:[['Desayuno','08:30','10:30','']];
+const L=w<5?[['Desayuno','07:30','09:30','sal a las 7:45'],['Comida','13:30','15:30',w==1||w==3?'sales del cole 13:20 · vuelves 14:40':'sales del cole ≈14:15'],['Cena','20:30','22:30','']]:[['Desayuno','08:30','10:30','']];
 let h='<h2 style="margin-top:0">Horario de comidas · '+DN[w]+'</h2>';
 L.forEach(m=>{const o=M(m[1])<=mm&&mm<M(m[2]);const st=o?`<b>Abierto ahora</b> · cierra a las ${m[2]} (en ${M(m[2])-mm} min)`:M(m[1])>mm?`Abre a las ${m[1]} (en ${M(m[1])-mm} min)`:'Ya cerró';
 h+=`<div class="meal ${o?'cur':''}"><b>${m[0]}</b> · ${m[1]}–${m[2]}<br>${st}${m[3]?'<br><small>'+m[3]+'</small>':''}</div>`});
