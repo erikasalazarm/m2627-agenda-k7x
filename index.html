@@ -135,15 +135,15 @@ const API='https://script.google.com/macros/s/AKfycbxNplMJ-fcq_5E_Lo-ziw76A8FwdY
 const call=(a,x)=>fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a},x||{}))}).then(r=>r.json()).then(j=>j.r);
 let S;try{S=JSON.parse(localStorage.getItem('m2627'))||{}}catch(e){S={}}
 const norm=()=>{S.done=S.done||{};S.hw=S.hw||[];S.notes=S.notes||[];S.sch=S.sch||{};S.todo=S.todo||[];if(!S.seeded){S.seeded=1;S.todo.push({id:'seed-bono',txt:'Buscar Bono Renfe',due:'2026-12-09',done:false},{id:'seed-justo',txt:'Pedir disculpas a Justo (portero del colegio)',due:'2026-12-10',done:false})}};
-S.start=S.start||key(now());S.t=S.t||0;norm();
+S.start=S.start||key(now());S.t=S.t||0;norm();const mergeS=R=>{if(!R)return;const A=S,nw=(A.t||0)>=(R.t||0);const del=Object.assign({},R.del,A.del);const lst=k=>{const m={};(nw?[R[k]||[],A[k]||[]]:[A[k]||[],R[k]||[]]).forEach(l=>l.forEach(x=>{const p=m[x.id];m[x.id]=p?Object.assign({},p,x,{done:p.done||x.done}):x}));return Object.keys(m).filter(i=>!del[i]).map(i=>m[i])};const mo=k=>{const o={};(nw?[R[k]||{},A[k]||{}]:[A[k]||{},R[k]||{}]).forEach(x=>Object.keys(x).forEach(d=>{o[d]=Object.assign({},o[d],x[d])}));return o};S=Object.assign({},R,A,{del:del,hw:lst('hw'),todo:lst('todo'),notes:lst('notes'),done:mo('done'),sch:mo('sch'),t:Math.max(A.t||0,R.t||0)});norm()};const delItem=id=>{S.del=S.del||{};S.del[String(id)]=Date.now();['hw','todo','notes'].forEach(k=>{S[k]=S[k].filter(x=>String(x.id)!==String(id))});save()};
 let syncTimer=null;
 function push(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>{
 const labels={};for(let i=0;i<7;i++){const d=new Date(now());d.setDate(d.getDate()+i-3);const{I,P2,X}=items(d);I.concat(P2,X).forEach(x=>labels[x.id]=x.t)}
 Object.keys(CARRY).forEach(id=>labels[id]=CARRY[id]);
-call('sync',{s:JSON.stringify({raw:S,labels})}).catch(()=>{})},1500)}
+call('state').then(r=>{try{mergeS(r&&JSON.parse(r))}catch(e){}}).catch(()=>{}).then(()=>call('sync',{s:JSON.stringify({raw:S,labels})})).catch(()=>{})},1500)}
 const save=()=>{S.t=Date.now();try{localStorage.setItem('m2627',JSON.stringify(S))}catch(e){}push()};
 try{localStorage.setItem('m2627',JSON.stringify(S))}catch(e){}
-call('state').then(r=>{try{const R=r&&JSON.parse(r);if(R&&(R.t||0)>S.t){S=R;norm();try{localStorage.setItem('m2627',JSON.stringify(S))}catch(e){}render()}}catch(e){}}).catch(()=>{});
+call('state').then(r=>{try{const R=r&&JSON.parse(r);if(R){const b=JSON.stringify(S);mergeS(R);if(JSON.stringify(S)!==b){try{localStorage.setItem('m2627',JSON.stringify(S))}catch(e){}render();push()}}}catch(e){}}).catch(()=>{});
 // ---------- calendario #martín26/27 ----------
 let EV=null,EVERR='';
 function loadEv(){
